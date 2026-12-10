@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Dosanhoon's blog]]></title><description><![CDATA[프론트엔드 개발 기술 블로그]]></description><link>https://dosanhoon.github.io/</link><generator>RSS for Node</generator><lastBuildDate>Wed, 30 Sep 2026 06:36:15 GMT</lastBuildDate><item><title><![CDATA[이미지 검색 만들다가 브라우저에서 AI 모델까지 돌리게 됨 — WebGPU 427ms]]></title><description><![CDATA[브라우저에서 객체를 인식하고 크롭한 뒤 서버 이미지 검색으로 연결함. WebGPU를 적용하고도 남아 있던 캐시, 첫 화면, 파일 I/O 병목을 제거한 기록.]]></description><link>https://dosanhoon.github.io//posts/browser-image-search-webgpu</link><guid isPermaLink="false">https://dosanhoon.github.io//posts/browser-image-search-webgpu</guid><pubDate>Wed, 30 Sep 2026 09:00:00 GMT</pubDate><content:encoded>&lt;p&gt;이미지를 올리면 비슷한 에셋을 찾아주는 기능을 만들게 됨.&lt;/p&gt;
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Dosanhoon's blog]]></title><description><![CDATA[프론트엔드 개발 기술 블로그]]></description><link>https://dosanhoon.github.io/</link><generator>RSS for Node</generator><lastBuildDate>Thu, 10 Dec 2026 02:24:18 GMT</lastBuildDate><item><title><![CDATA[이미지 검색 만들다가 브라우저에서 AI 모델까지 돌리게 됨 — WebGPU 427ms]]></title><description><![CDATA[브라우저에서 객체를 인식하고 크롭한 뒤 서버 이미지 검색으로 연결함. WebGPU를 적용하고도 남아 있던 캐시, 첫 화면, 파일 I/O 병목을 제거한 기록.]]></description><link>https://dosanhoon.github.io//posts/browser-image-search-webgpu</link><guid isPermaLink="false">https://dosanhoon.github.io//posts/browser-image-search-webgpu</guid><pubDate>Wed, 30 Sep 2026 09:00:00 GMT</pubDate><content:encoded>&lt;p&gt;이미지를 올리면 비슷한 에셋을 찾아주는 기능을 만들게 됨.&lt;/p&gt;
 &lt;p&gt;서버에는 이미지 임베딩과 Elasticsearch kNN 검색이 이미 있었음.&lt;/p&gt;
 &lt;p&gt;이미지 한 장 보내면 끝날 줄 알았음.&lt;/p&gt;
 &lt;p&gt;아니었음.&lt;/p&gt;
@@ -306,26 +306,21 @@ bitmap&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;&lt;span cla
 &lt;p&gt;브라우저 AI 성능을 볼 때 추론 시간만 재면 안 됨.&lt;/p&gt;
 &lt;p&gt;파일 선택부터 첫 화면, 첫 검색 결과, 객체 후보까지 나눠서 봐야 함.&lt;/p&gt;
 &lt;p&gt;&lt;code class=&quot;language-text&quot;&gt;device: &amp;quot;webgpu&amp;quot;&lt;/code&gt; 한 줄로 끝나는 일이 아니었음.&lt;/p&gt;
-&lt;p&gt;사용자가 기다리는 전체 경로를 줄여야 비로소 쓸 수 있는 기능이 됨.&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Claude Code 마켓플레이스로 팀원에게 AI 도구 공유하기]]></title><description><![CDATA[멀티 레포 팀에서 공통 Claude Code 스킬과 에이전트를 한 저장소에서 관리하고 직군별로 배포한 과정.]]></description><link>https://dosanhoon.github.io//posts/team-ai-workflow</link><guid isPermaLink="false">https://dosanhoon.github.io//posts/team-ai-workflow</guid><pubDate>Wed, 09 Sep 2026 09:00:00 GMT</pubDate><content:encoded>&lt;p&gt;우리 팀은 하나의 저장소에서 같은 일만 하지 않는다.&lt;/p&gt;
-&lt;p&gt;기획자, 프론트엔드 개발자, 백엔드 개발자가 여러 저장소를 오가며 일한다. 직군마다 다루는 코드와 도구는 다르지만 일감과 사내 문서 조회, Figma 명세 확인, PR 검토처럼 공통으로 반복하는 작업도 많았다.&lt;/p&gt;
-&lt;p&gt;이 작업을 위한 Claude Code 에이전트와 스킬을 각자 관리하면 같은 문제가 반복된다.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;같은 업무 규칙이 사람과 저장소마다 달라짐&lt;/li&gt;
-&lt;li&gt;개선된 스킬을 팀원에게 다시 전달해야 함&lt;/li&gt;
-&lt;li&gt;필요한 MCP와 인증 방법을 매번 설명해야 함&lt;/li&gt;
-&lt;li&gt;직군별로 필요한 도구 조합이 다른데 한꺼번에 공유하게 됨&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;공통 에이전트와 스킬을 한곳에서 관리하고, 팀원이 필요한 것만 설치할 수 있는 배포 구조가 필요했다.&lt;/p&gt;
-&lt;p&gt;그래서 공용 Git 저장소를 만들고 &lt;strong&gt;Claude Code 플러그인 마켓플레이스&lt;/strong&gt;로 배포했다.&lt;/p&gt;
+&lt;p&gt;사용자가 기다리는 전체 경로를 줄여야 비로소 쓸 수 있는 기능이 됨.&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Claude Code 마켓플레이스로 팀원에게 AI 도구 공유하기]]></title><description><![CDATA[멀티 레포 팀에서 공통 Claude Code 스킬과 에이전트를 한 저장소에서 관리하고 업무별 플러그인으로 배포한 과정.]]></description><link>https://dosanhoon.github.io//posts/team-ai-workflow</link><guid isPermaLink="false">https://dosanhoon.github.io//posts/team-ai-workflow</guid><pubDate>Wed, 09 Sep 2026 09:00:00 GMT</pubDate><content:encoded>&lt;p&gt;우리팀은 기획자, 프론트엔드 개발자, 백엔드 개발자가 함께 일함.&lt;br&gt;
+일감, 사내 문서 조회, Figma 명세 확인, 기획서 공유처럼 공통으로 반복하는 작업도 많음.  &lt;/p&gt;
+&lt;p&gt;팀 전체의 AI 활용도를 높이고 서로의 노하우를 공유하기 위해서&lt;br&gt;
+공통적인 스킬과 에이전트를 공유하는 구조가 필요함.  &lt;/p&gt;
+&lt;p&gt;그래서 공용 Git 저장소를 만들고 &lt;a href=&quot;https://code.claude.com/docs/ko/plugins/create-marketplace&quot;&gt;&lt;strong&gt;Claude Code 플러그인 마켓플레이스&lt;/strong&gt;&lt;/a&gt;로 배포함.&lt;/p&gt;
 &lt;h2&gt;마켓플레이스로 묶은 이유&lt;/h2&gt;
-&lt;p&gt;Claude Code 마켓플레이스를 이용하면 팀원이 공용 저장소를 한 번 등록한 뒤 필요한 플러그인만 설치할 수 있다. 업데이트도 같은 저장소를 통해 전달된다.&lt;/p&gt;
+&lt;p&gt;Claude Code 마켓플레이스를 이용하면 팀원이 공용 저장소를 한 번 등록한 뒤 필요한 플러그인만 설치할 수 있다.&lt;br&gt;
+업데이트도 같은 저장소를 통해 전달된다.&lt;/p&gt;
 &lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;text&quot;&gt;&lt;pre class=&quot;language-text&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;여러 저장소와 직군의 공통 작업
   → 에이전트와 스킬로 정리
   → 업무별 플러그인으로 분리
   → 사내 Git 저장소에 등록
   → 팀원이 마켓플레이스에서 설치
   → 수정 후 버전을 올려 업데이트 배포&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;p&gt;하나의 큰 플러그인 대신 실제 업무에 맞춰 세 가지로 나눴다.&lt;/p&gt;
+&lt;h3&gt;플러그인&lt;/h3&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -346,23 +341,77 @@ bitmap&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;&lt;span cla
 &lt;td&gt;리뷰 도구&lt;/td&gt;
 &lt;td&gt;PR 분석, 결함 후보 확인, 오탐 검증&lt;/td&gt;
 &lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;테스트 도구&lt;/td&gt;
+&lt;td&gt;테스트 케이스 설계, Playwright 테스트 코드 생성&lt;/td&gt;
+&lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;각자 필요한 플러그인만 설치할 수 있어 불필요한 설정이 줄었다. 토큰과 OAuth 같은 인증 정보는 플러그인에 넣지 않고 사용자 환경에 따로 두었다. 공용 저장소에는 작업 절차만 들어가고 개인 경로나 계정 정보는 들어가지 않는다.&lt;/p&gt;
-&lt;h2&gt;설치 후 바로 쓸 수 있게 함&lt;/h2&gt;
-&lt;p&gt;설치만 된다고 끝은 아니었다. 팀원이 별도 명령을 외우지 않아도 평소처럼 요청하면 적절한 스킬이나 에이전트가 선택되도록 설명과 호출 조건을 정리했다.&lt;/p&gt;
+&lt;h3&gt;저장소 구조&lt;/h3&gt;
+&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;text&quot;&gt;&lt;pre class=&quot;language-text&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;marketplace/
+├── .claude-plugin/marketplace.json   # 플러그인 목록
+├── work-tools/
+│   ├── .claude-plugin/plugin.json    # 이름과 버전
+│   ├── agents/                       # 일감 조회 에이전트
+│   └── skills/                       # 사내 문서 검색, 댓글 작성, 기획 검토
+├── figma-tools/
+├── review-tools/
+│   ├── agents/                       # pr-reviewer, finding-verifier
+│   └── skills/
+└── test-tools/&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;팀원은 마켓플레이스를 한 번 등록하고 필요한 플러그인만 설치하면 된다.&lt;br&gt;
+자세한 명령은 공식 문서 &lt;a href=&quot;https://code.claude.com/docs/ko/plugins/install&quot;&gt;플러그인 설치 및 관리&lt;/a&gt;에 있다.&lt;/p&gt;
+&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;text&quot;&gt;&lt;pre class=&quot;language-text&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;/plugin marketplace add &amp;lt;사내 Git 저장소 주소&amp;gt;
+/plugin install work-tools@&amp;lt;마켓플레이스 이름&amp;gt;
+/plugin install review-tools@&amp;lt;마켓플레이스 이름&amp;gt;    # PR 리뷰를 쓰는 사람만
+/plugin marketplace update &amp;lt;마켓플레이스 이름&amp;gt;       # 업데이트 받기&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;토큰과 OAuth 같은 인증 정보는 플러그인에 넣지 않고 사용자 환경에 따로 둘 수 있도록 스킬에 정의함.&lt;/p&gt;
+&lt;p&gt;초기에는 스무스하게 팀원들이 사용하게 하기 위해서 의존성있는 mcp 서버를 직접 각자 로컬에서 연동 할 수 있게 정의함.&lt;/p&gt;
+&lt;h3&gt;플러그인에 넣는 것과 저장소에 남기는 것&lt;/h3&gt;
+&lt;p&gt;플러그인에는 여러 저장소에서 공통으로 쓰는 도구만 넣음.&lt;br&gt;
+특정 저장소에서만 쓰는 도구와 규칙은 그 저장소의 &lt;code class=&quot;language-text&quot;&gt;.claude/&lt;/code&gt;에 둠.&lt;/p&gt;
+&lt;p&gt;리뷰 지적을 코드에 반영할 때는 대상 저장소의 지침 파일과 규칙 파일을 먼저 읽고 따르게 함.&lt;br&gt;
+리뷰 절차는 플러그인에, 코드 컨벤션은 저장소에 있다.&lt;/p&gt;
+&lt;h2&gt;설치 후 바로 쓸 수 있게 하기&lt;/h2&gt;
+&lt;p&gt;“/review-pr” 이런식으로 skill이나 agent를 직접 호출하지 않아도 쓸 수 있도록 정의함.&lt;/p&gt;
 &lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;text&quot;&gt;&lt;pre class=&quot;language-text&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;&amp;quot;이 일감과 댓글 확인해줘&amp;quot;
 &amp;quot;이 시안이랑 코드가 맞는지 봐줘&amp;quot;
 &amp;quot;이 PR 리뷰해줘&amp;quot;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;p&gt;온보딩 문서에는 다음 내용을 한 흐름으로 넣었다.&lt;/p&gt;
+&lt;p&gt;이것을 가능하게 하는 것은 각 스킬과 에이전트 정의 맨 위에 있는 설명문(&lt;code class=&quot;language-text&quot;&gt;description&lt;/code&gt;).
+Claude Code는 이 설명문을 읽고 어느 도구를 쓸지 고른다.&lt;/p&gt;
+&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;yaml&quot;&gt;&lt;pre class=&quot;language-yaml&quot;&gt;&lt;code class=&quot;language-yaml&quot;&gt;&lt;span class=&quot;token comment&quot;&gt;# 에이전트: 일감 조회&lt;/span&gt;
+&lt;span class=&quot;token key atrule&quot;&gt;description&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; 일감&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; 마일스톤&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; 담당자&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; 팀원에 대해 물으면 사용.
+  트리거 표현은 &quot;일감&quot;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&quot;마일스톤&quot;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&quot;담당자&quot;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&quot;task list&quot;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt;
+  그리고 일감 번호 형식(예&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; ABC&lt;span class=&quot;token punctuation&quot;&gt;-&lt;/span&gt;T12345).
+  원본 응답 대신 요약을 반환.
+
+&lt;span class=&quot;token comment&quot;&gt;# 스킬: Figma 구현&lt;/span&gt;
+&lt;span class=&quot;token key atrule&quot;&gt;description&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; Figma 시안을 코드로 구현하거나 디자인 QA 픽스를 할 때 사용하는 강제 파이프라인.
+  사용자가 Figma URL/노드를 주며 구현·수정을 요청하면 자동 호출.
+
+&lt;span class=&quot;token comment&quot;&gt;# 에이전트: Figma 정밀 추출&lt;/span&gt;
+&lt;span class=&quot;token key atrule&quot;&gt;description&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; Figma 노드의 전체 명세 트리를 빠짐없이 추출할 때 사용.
+  픽셀 단위 정합이 필요할 때만 쓰고&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; 가벼운 조회에는 Figma 조회 에이전트를 사용.&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;설명문에는 세 가지를 넣었다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;팀원이 실제로 쓰는 말&lt;/strong&gt;: “일감”, “담당자”처럼 요청에 나올 단어를 그대로 적음.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;입력의 생김새&lt;/strong&gt;: 일감 번호 형식이나 Figma 주소가 보이면 호출하게 함.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;쓰지 말아야 할 때&lt;/strong&gt;: 비슷한 도구가 둘이면 어느 쪽을 쓸지 적음.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;처음부터 잘 되지는 않았다.&lt;br&gt;
+사내 문서 검색 스킬은 “사내 문서에서 찾아줘”라고 하면 호출되지 않았다. 설명문에 그 표현이 없었기 때문이다.&lt;/p&gt;
+&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;text&quot;&gt;&lt;pre class=&quot;language-text&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;전: 사내 위키 검색·조회. 기획, 회의록, 트러블슈팅 문서를 찾을 때 사용.
+후: 사내 위키 검색·조회. &amp;quot;사내 문서/회사 문서/위키에서 찾아줘&amp;quot; 류 요청이면 항상 사용.
+    기획, 회의록, 트러블슈팅 문서, 환경과 서버 구성 정보 조회 포함.&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;팀원이 실제로 쓰는 말을 설명문에 그대로 넣어야 호출된다.&lt;/p&gt;
+&lt;p&gt;온보딩 문서에는 다음 내용을 넣음.&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;마켓플레이스 등록과 플러그인 설치&lt;/li&gt;
 &lt;li&gt;필요한 MCP와 인증 설정&lt;/li&gt;
 &lt;li&gt;설치 확인과 첫 실행&lt;/li&gt;
 &lt;li&gt;자주 발생하는 오류와 해결 방법&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;실제로 팀원이 Windows에서 동작하지 않는 설치 명령과 잘못된 MCP 설명을 찾아 PR로 수정했다. 개인 환경에 맞춰져 있던 문서가 팀 전체에서 재현 가능한 설치 문서로 바뀐 순간이었다.&lt;/p&gt;
-&lt;h2&gt;팀에서 쓰기 위한 최소 규칙&lt;/h2&gt;
+&lt;h2&gt;스킬 에이전트 제한하기&lt;/h2&gt;
 &lt;p&gt;공유 범위가 넓어지면서 플러그인이 할 수 있는 일의 경계도 필요했다.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;조회와 분석은 자동으로 수행함&lt;/li&gt;
@@ -371,26 +420,48 @@ bitmap&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;&lt;span cla
 &lt;li&gt;토큰, 개인 경로, 계정 정보는 저장소에 넣지 않음&lt;/li&gt;
 &lt;li&gt;스킬이나 에이전트가 바뀌면 플러그인 버전을 올림&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;PR 리뷰는 검토 에이전트의 판단을 그대로 사용하지 않았다. 별도의 검증 단계에서 결함 후보가 틀렸다는 증거부터 찾도록 했다.&lt;/p&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;text&quot;&gt;&lt;pre class=&quot;language-text&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;PR 변경사항
-  → 리뷰 에이전트가 결함 후보를 찾음
-  → 검증 에이전트가 반증을 시도함
-  → 근거가 남은 항목만 사용자에게 보여줌&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;p&gt;오탐이나 실패가 발견되면 개인이 기억하는 데서 끝내지 않고 규칙을 고쳐 새 버전으로 배포했다. 이 과정은 이전에 정리한 &lt;a href=&quot;/posts/agent-loop-engineering&quot;&gt;AI 에이전트 피드백 루프&lt;/a&gt;를 팀 배포 구조로 옮긴 것에 가깝다.&lt;/p&gt;
-&lt;h2&gt;공유 후 달라진 점&lt;/h2&gt;
-&lt;p&gt;아직 “개발 속도가 몇 배 빨라졌다”라고 말할 데이터는 없다. 대신 다음 변화는 확인할 수 있었다.&lt;/p&gt;
+&lt;p&gt;모든 규칙이 같은 강도로 지켜지는 것은 아니다.&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;팀원이 같은 경로에서 같은 도구를 설치함&lt;/li&gt;
-&lt;li&gt;업무 절차가 개인 프롬프트가 아니라 Git 변경 이력으로 남음&lt;/li&gt;
-&lt;li&gt;수정 사항을 새 버전으로 한 번에 배포함&lt;/li&gt;
-&lt;li&gt;다른 운영체제에서 발생한 문제가 팀원의 PR로 개선됨&lt;/li&gt;
-&lt;li&gt;Figma 검토와 PR 리뷰의 출력 형식이 통일됨&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;도구 제한으로 막은 것&lt;/strong&gt;: 리뷰 에이전트와 검증 에이전트는 읽기, 검색, 셸만 쓸 수 있다. 파일 편집 도구가 없어서 코드를 고칠 수 없다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;지시문으로만 건 것&lt;/strong&gt;: push 금지와 댓글 초안 먼저 보여주기는 에이전트 정의에 문장으로 적어 두었다. 셸이 열려 있어서 어길 수는 있다. 훅으로 강제하지는 않았다.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;다음에는 온보딩에 걸리는 시간, 리뷰에서 실제로 유효했던 지적의 비율, 같은 문제로 다시 작업한 횟수를 측정해 볼 계획이다.&lt;/p&gt;
+&lt;p&gt;검증 에이전트는 역할과 도구를 함께 제한함.&lt;br&gt;
+설명문에 맡은 일을 한 가지로 정하고, &lt;code class=&quot;language-text&quot;&gt;tools&lt;/code&gt;에 쓸 수 있는 도구만 적음.&lt;/p&gt;
+&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;yaml&quot;&gt;&lt;pre class=&quot;language-yaml&quot;&gt;&lt;code class=&quot;language-yaml&quot;&gt;&lt;span class=&quot;token key atrule&quot;&gt;name&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; finding&lt;span class=&quot;token punctuation&quot;&gt;-&lt;/span&gt;verifier
+&lt;span class=&quot;token key atrule&quot;&gt;description&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; 리뷰/QA 에이전트가 제기한 결함 주장을 반증 우선으로 검증한다.
+  주장이 틀렸음을 입증하려 시도하고 반증에 실패한 것만 확정.
+  읽기 전용 — 코드 수정·push 금지.
+&lt;span class=&quot;token key atrule&quot;&gt;tools&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; Bash&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; Read&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; Grep&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; Glob&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;&lt;code class=&quot;language-text&quot;&gt;tools&lt;/code&gt;에 파일 편집 도구가 없어서 코드 수정은 할 수 없다.&lt;br&gt;
+push는 셸(&lt;code class=&quot;language-text&quot;&gt;Bash&lt;/code&gt;)이 열려 있어서 문장으로만 금지했다.&lt;/p&gt;
+&lt;p&gt;시안과 코드를 대조하는 에이전트는 읽기 도구 하나만 줌.&lt;/p&gt;
+&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;yaml&quot;&gt;&lt;pre class=&quot;language-yaml&quot;&gt;&lt;code class=&quot;language-yaml&quot;&gt;&lt;span class=&quot;token key atrule&quot;&gt;name&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; figma&lt;span class=&quot;token punctuation&quot;&gt;-&lt;/span&gt;code&lt;span class=&quot;token punctuation&quot;&gt;-&lt;/span&gt;differ
+&lt;span class=&quot;token key atrule&quot;&gt;description&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; 시안 명세와 코드 명세를 비교해 차이를 분류한다.
+  무엇을 고칠지는 결정하지 않는다. 차이와 위험도만 보고하고&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt;
+  판단은 메인 세션과 사용자가 한다.
+&lt;span class=&quot;token key atrule&quot;&gt;tools&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; Read&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;파일 수정도 명령 실행도 할 수 없다.&lt;br&gt;
+차이만 찾고, 고치는 것은 메인 세션과 사용자가 한다.&lt;/p&gt;
+&lt;p&gt;스킬에는 &lt;code class=&quot;language-text&quot;&gt;tools&lt;/code&gt; 제한을 걸지 않음.&lt;br&gt;
+대신 외부 상태를 바꾸는 스킬은 본문에 규약을 적어 둠.&lt;br&gt;
+아래는 일감 댓글 스킬의 규약이다.&lt;/p&gt;
+&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;text&quot;&gt;&lt;pre class=&quot;language-text&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;- 팀/외부에 노출되는 댓글은 반드시 초안을 사용자에게 먼저 보여주고 승인받은 후 등록한다. 자동 등록 금지.
+- 일감 상태·담당자는 함부로 변경하지 않는다. 종결된 일감과 타인 담당 일감은 자동 변경 금지.&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;저장소를 고치는 사람을 위한 규칙도 추가함.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;매니페스트를 고쳤으면 push 전에 JSON이 유효한지 확인함. 깨진 JSON이 올라가면 팀 전원의 설치와 업데이트가 막힘&lt;/li&gt;
+&lt;li&gt;오탈자는 패치 버전, 도구 추가와 동작 변경은 마이너 버전을 올림&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;버전 규칙은 충돌을 겪고 나서 구체화함.&lt;br&gt;
+두 PR이 같은 버전 번호를 써서 한 버전에 서로 다른 변경이 실릴 뻔한 일이 두 번 있었다.&lt;/p&gt;
+&lt;h2&gt;고려했던 다른 방법들&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;각 저장소의 &lt;code class=&quot;language-text&quot;&gt;.claude/&lt;/code&gt;에 복사&lt;/strong&gt;: 일감 조회 , 기획서 조회 등 저장소와 상관없이 사용 할 수 있는 스킬이 중복으로 생김.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;공용 지침 파일 하나를 공유&lt;/strong&gt;: 모든 스킬과 에이전트를 공유하게됨.&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h2&gt;정리&lt;/h2&gt;
-&lt;p&gt;Claude Code 설정을 팀에 공유할 때 중요한 것은 프롬프트 파일을 전달하는 일이 아니었다.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;설치하고, 업데이트하고, 함께 수정할 수 있는 배포 구조&lt;/strong&gt;가 필요했다.&lt;/p&gt;
-&lt;p&gt;마켓플레이스로 바꾼 뒤 개인 자동화는 팀원이 같은 방식으로 설치하고 개선할 수 있는 팀 도구가 되었다.&lt;/p&gt;</content:encoded></item><item><title><![CDATA[AI 에이전트 피드백 루프 - 더 딸각]]></title><description><![CDATA[회사에서 클로드로 업무 자동화하기 실용편. 반복 업무를 에이전트와 스킬로 쪼개고, 일감 댓글과 실패한 실행을 다음 실행의 규칙으로 되돌려 놓는 피드백 루프를 만든 기록.]]></description><link>https://dosanhoon.github.io//posts/agent-loop-engineering</link><guid isPermaLink="false">https://dosanhoon.github.io//posts/agent-loop-engineering</guid><pubDate>Sat, 22 Aug 2026 09:00:00 GMT</pubDate><content:encoded>&lt;p&gt;회사에서 클로드로 업무 자동화하기 실용편.&lt;/p&gt;
+&lt;p&gt;직군에 상관없이 팀원들에게 스킬과 에이전트를
+&lt;strong&gt;설치하고, 업데이트하고, 함께 수정할 수 있는 배포 구조&lt;/strong&gt;를 완성함.&lt;/p&gt;</content:encoded></item><item><title><![CDATA[AI 에이전트 피드백 루프 - 더 딸각]]></title><description><![CDATA[회사에서 클로드로 업무 자동화하기 실용편. 반복 업무를 에이전트와 스킬로 쪼개고, 일감 댓글과 실패한 실행을 다음 실행의 규칙으로 되돌려 놓는 피드백 루프를 만든 기록.]]></description><link>https://dosanhoon.github.io//posts/agent-loop-engineering</link><guid isPermaLink="false">https://dosanhoon.github.io//posts/agent-loop-engineering</guid><pubDate>Sat, 22 Aug 2026 09:00:00 GMT</pubDate><content:encoded>&lt;p&gt;회사에서 클로드로 업무 자동화하기 실용편.&lt;/p&gt;
 &lt;p&gt;K회사에 다니는 K직장인 개발자로서, 반복되는 업무를 클로드에 넘겨 자동화하는 과정을 정리한다. 프롬프트를 잘 쓰는 요령을 다루려는 글은 아니다. &lt;strong&gt;한 번 시킨 일이 다음번에는 덜 틀리도록 만드는 루프를 어떻게 짜느냐&lt;/strong&gt;가 주제이다.&lt;/p&gt;
 &lt;h2&gt;개발자가 회사에서 하는 일&lt;/h2&gt;
 &lt;ol&gt;
