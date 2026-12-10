@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Dosanhoon's blog]]></title><description><![CDATA[프론트엔드 개발 기술 블로그]]></description><link>https://dosanhoon.github.io/</link><generator>RSS for Node</generator><lastBuildDate>Thu, 10 Dec 2026 02:24:18 GMT</lastBuildDate><item><title><![CDATA[이미지 검색 만들다가 브라우저에서 AI 모델까지 돌리게 됨 — WebGPU 427ms]]></title><description><![CDATA[브라우저에서 객체를 인식하고 크롭한 뒤 서버 이미지 검색으로 연결함. WebGPU를 적용하고도 남아 있던 캐시, 첫 화면, 파일 I/O 병목을 제거한 기록.]]></description><link>https://dosanhoon.github.io//posts/browser-image-search-webgpu</link><guid isPermaLink="false">https://dosanhoon.github.io//posts/browser-image-search-webgpu</guid><pubDate>Wed, 30 Sep 2026 09:00:00 GMT</pubDate><content:encoded>&lt;p&gt;이미지를 올리면 비슷한 에셋을 찾아주는 기능을 만들게 됨.&lt;/p&gt;
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Dosanhoon's blog]]></title><description><![CDATA[프론트엔드 개발 기술 블로그]]></description><link>https://dosanhoon.github.io/</link><generator>RSS for Node</generator><lastBuildDate>Thu, 10 Dec 2026 05:05:48 GMT</lastBuildDate><item><title><![CDATA[이미지 검색 만들다가 브라우저에서 AI 모델까지 돌리게 됨 — WebGPU 427ms]]></title><description><![CDATA[브라우저에서 객체를 인식하고 크롭한 뒤 서버 이미지 검색으로 연결함. WebGPU를 적용하고도 남아 있던 캐시, 첫 화면, 파일 I/O 병목을 제거한 기록.]]></description><link>https://dosanhoon.github.io//posts/browser-image-search-webgpu</link><guid isPermaLink="false">https://dosanhoon.github.io//posts/browser-image-search-webgpu</guid><pubDate>Wed, 30 Sep 2026 09:00:00 GMT</pubDate><content:encoded>&lt;p&gt;이미지를 올리면 비슷한 에셋을 찾아주는 기능을 만들게 됨.&lt;/p&gt;
 &lt;p&gt;서버에는 이미지 임베딩과 Elasticsearch kNN 검색이 이미 있었음.&lt;/p&gt;
 &lt;p&gt;이미지 한 장 보내면 끝날 줄 알았음.&lt;/p&gt;
 &lt;p&gt;아니었음.&lt;/p&gt;
@@ -314,12 +314,13 @@ bitmap&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;&lt;span cla
 &lt;h2&gt;마켓플레이스로 묶은 이유&lt;/h2&gt;
 &lt;p&gt;Claude Code 마켓플레이스를 이용하면 팀원이 공용 저장소를 한 번 등록한 뒤 필요한 플러그인만 설치할 수 있다.&lt;br&gt;
 업데이트도 같은 저장소를 통해 전달된다.&lt;/p&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;text&quot;&gt;&lt;pre class=&quot;language-text&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;여러 저장소와 직군의 공통 작업
-  → 에이전트와 스킬로 정리
-  → 업무별 플러그인으로 분리
-  → 사내 Git 저장소에 등록
-  → 팀원이 마켓플레이스에서 설치
-  → 수정 후 버전을 올려 업데이트 배포&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;ol&gt;
+&lt;li&gt;여러 저장소와 직군의 공통 작업을 에이전트와 스킬로 정리&lt;/li&gt;
+&lt;li&gt;업무별 플러그인으로 분리&lt;/li&gt;
+&lt;li&gt;사내 Git 저장소에 등록&lt;/li&gt;
+&lt;li&gt;팀원이 마켓플레이스에서 설치&lt;/li&gt;
+&lt;li&gt;수정 후 버전을 올려 업데이트 배포&lt;/li&gt;
+&lt;/ol&gt;
 &lt;h3&gt;플러그인&lt;/h3&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -374,24 +375,35 @@ bitmap&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;&lt;span cla
 리뷰 절차는 플러그인에, 코드 컨벤션은 저장소에 있다.&lt;/p&gt;
 &lt;h2&gt;설치 후 바로 쓸 수 있게 하기&lt;/h2&gt;
 &lt;p&gt;“/review-pr” 이런식으로 skill이나 agent를 직접 호출하지 않아도 쓸 수 있도록 정의함.&lt;/p&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;text&quot;&gt;&lt;pre class=&quot;language-text&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;&amp;quot;이 일감과 댓글 확인해줘&amp;quot;
-&amp;quot;이 시안이랑 코드가 맞는지 봐줘&amp;quot;
-&amp;quot;이 PR 리뷰해줘&amp;quot;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;p&gt;이것을 가능하게 하는 것은 각 스킬과 에이전트 정의 맨 위에 있는 설명문(&lt;code class=&quot;language-text&quot;&gt;description&lt;/code&gt;).
+&lt;ul&gt;
+&lt;li&gt;“이 일감과 댓글 확인해줘”&lt;/li&gt;
+&lt;li&gt;“이 시안이랑 코드가 맞는지 봐줘”&lt;/li&gt;
+&lt;li&gt;“이 PR 리뷰해줘”&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;이것을 가능하게 하는 것은 각 스킬과 에이전트 정의 맨 위에 있는 설명문(&lt;code class=&quot;language-text&quot;&gt;description&lt;/code&gt;).&lt;br&gt;
 Claude Code는 이 설명문을 읽고 어느 도구를 쓸지 고른다.&lt;/p&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;yaml&quot;&gt;&lt;pre class=&quot;language-yaml&quot;&gt;&lt;code class=&quot;language-yaml&quot;&gt;&lt;span class=&quot;token comment&quot;&gt;# 에이전트: 일감 조회&lt;/span&gt;
-&lt;span class=&quot;token key atrule&quot;&gt;description&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; 일감&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; 마일스톤&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; 담당자&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; 팀원에 대해 물으면 사용.
-  트리거 표현은 &quot;일감&quot;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&quot;마일스톤&quot;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&quot;담당자&quot;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&quot;task list&quot;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt;
-  그리고 일감 번호 형식(예&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; ABC&lt;span class=&quot;token punctuation&quot;&gt;-&lt;/span&gt;T12345).
-  원본 응답 대신 요약을 반환.
-
-&lt;span class=&quot;token comment&quot;&gt;# 스킬: Figma 구현&lt;/span&gt;
-&lt;span class=&quot;token key atrule&quot;&gt;description&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; Figma 시안을 코드로 구현하거나 디자인 QA 픽스를 할 때 사용하는 강제 파이프라인.
-  사용자가 Figma URL/노드를 주며 구현·수정을 요청하면 자동 호출.
-
-&lt;span class=&quot;token comment&quot;&gt;# 에이전트: Figma 정밀 추출&lt;/span&gt;
-&lt;span class=&quot;token key atrule&quot;&gt;description&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; Figma 노드의 전체 명세 트리를 빠짐없이 추출할 때 사용.
-  픽셀 단위 정합이 필요할 때만 쓰고&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; 가벼운 조회에는 Figma 조회 에이전트를 사용.&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;도구&lt;/th&gt;
+&lt;th&gt;설명문에 적은 내용&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;일감 조회 에이전트&lt;/td&gt;
+&lt;td&gt;“일감”, “마일스톤”, “담당자”, “task list” 같은 표현이나 일감 번호 형식(예: &lt;code class=&quot;language-text&quot;&gt;ABC-T12345&lt;/code&gt;)이 나오면 사용. 원본 응답 대신 요약을 반환.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Figma 구현 스킬&lt;/td&gt;
+&lt;td&gt;Figma 시안을 코드로 구현하거나 디자인 QA 픽스를 할 때 사용. 사용자가 Figma URL이나 노드를 주며 구현·수정을 요청하면 자동 호출.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Figma 정밀 추출 에이전트&lt;/td&gt;
+&lt;td&gt;노드의 전체 명세 트리를 빠짐없이 추출할 때 사용. 픽셀 단위 정합이 필요할 때만 쓰고, 가벼운 조회에는 Figma 조회 에이전트를 사용.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;설명문에는 세 가지를 넣었다.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;팀원이 실제로 쓰는 말&lt;/strong&gt;: “일감”, “담당자”처럼 요청에 나올 단어를 그대로 적음.&lt;/li&gt;
@@ -400,9 +412,24 @@ Claude Code는 이 설명문을 읽고 어느 도구를 쓸지 고른다.&lt;/p&
 &lt;/ul&gt;
 &lt;p&gt;처음부터 잘 되지는 않았다.&lt;br&gt;
 사내 문서 검색 스킬은 “사내 문서에서 찾아줘”라고 하면 호출되지 않았다. 설명문에 그 표현이 없었기 때문이다.&lt;/p&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;text&quot;&gt;&lt;pre class=&quot;language-text&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;전: 사내 위키 검색·조회. 기획, 회의록, 트러블슈팅 문서를 찾을 때 사용.
-후: 사내 위키 검색·조회. &amp;quot;사내 문서/회사 문서/위키에서 찾아줘&amp;quot; 류 요청이면 항상 사용.
-    기획, 회의록, 트러블슈팅 문서, 환경과 서버 구성 정보 조회 포함.&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;설명문&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;전&lt;/td&gt;
+&lt;td&gt;사내 위키 검색·조회. 기획, 회의록, 트러블슈팅 문서를 찾을 때 사용.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;후&lt;/td&gt;
+&lt;td&gt;사내 위키 검색·조회. &lt;strong&gt;“사내 문서/회사 문서/위키에서 찾아줘” 류 요청이면 항상 사용.&lt;/strong&gt; 기획, 회의록, 트러블슈팅 문서, 환경과 서버 구성 정보 조회 포함.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;팀원이 실제로 쓰는 말을 설명문에 그대로 넣어야 호출된다.&lt;/p&gt;
 &lt;p&gt;온보딩 문서에는 다음 내용을 넣음.&lt;/p&gt;
 &lt;ol&gt;
@@ -445,8 +472,12 @@ push는 셸(&lt;code class=&quot;language-text&quot;&gt;Bash&lt;/code&gt;)이 �
 &lt;p&gt;스킬에는 &lt;code class=&quot;language-text&quot;&gt;tools&lt;/code&gt; 제한을 걸지 않음.&lt;br&gt;
 대신 외부 상태를 바꾸는 스킬은 본문에 규약을 적어 둠.&lt;br&gt;
 아래는 일감 댓글 스킬의 규약이다.&lt;/p&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;text&quot;&gt;&lt;pre class=&quot;language-text&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;- 팀/외부에 노출되는 댓글은 반드시 초안을 사용자에게 먼저 보여주고 승인받은 후 등록한다. 자동 등록 금지.
-- 일감 상태·담당자는 함부로 변경하지 않는다. 종결된 일감과 타인 담당 일감은 자동 변경 금지.&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;blockquote&gt;
+&lt;ul&gt;
+&lt;li&gt;팀/외부에 노출되는 댓글은 반드시 초안을 사용자에게 먼저 보여주고 승인받은 후 등록한다. 자동 등록 금지.&lt;/li&gt;
+&lt;li&gt;일감 상태·담당자는 함부로 변경하지 않는다. 종결된 일감과 타인 담당 일감은 자동 변경 금지.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
 &lt;p&gt;저장소를 고치는 사람을 위한 규칙도 추가함.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;매니페스트를 고쳤으면 push 전에 JSON이 유효한지 확인함. 깨진 JSON이 올라가면 팀 전원의 설치와 업데이트가 막힘&lt;/li&gt;
