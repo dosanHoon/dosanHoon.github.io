@@ -1,11 +1,23 @@
 import React from 'react';
 import Helmet from 'react-helmet';
+import { Location } from '@reach/router';
+import siteConfig from '../../../config';
 import Header from '../Header';
 import Footer from '../Footer';
 import styles from './Layout.module.scss';
 
+const siteUrl = siteConfig.url.replace(/\/+$/, '');
+const canonicalUrl = (pathname) => siteUrl + pathname.replace(/\/?$/, '/');
+
 const Layout = ({ children, title, description }) => (
   <div className={styles.layout}>
+    <Location>
+      {({ location }) => (
+        <Helmet>
+          <link rel="canonical" href={canonicalUrl(location.pathname)} />
+        </Helmet>
+      )}
+    </Location>
     <Helmet>
       <html lang="ko" />
       <title>{title}</title>
